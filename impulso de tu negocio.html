@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miguel | Impulso Web para tu Negocio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-light: #ffffff;
+            --surface: #f4f6f8;
+            --card-bg: rgba(255, 255, 255, 0.94);
+            --card-border: rgba(10, 12, 16, 0.14);
+            --ink: #0a0c10;
+            --muted: #475569;
+            --whatsapp: #25D366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--ink);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Fondo de ondas blanco y negro (predominio blanco) */
+        .wave-layer {
+            position: fixed;
+            inset: -12%;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 18% 20%, rgba(10, 12, 16, 0.06) 0%, transparent 45%),
+                repeating-radial-gradient(
+                    circle at 82% 88%,
+                    rgba(10, 12, 16, 0.08) 0px,
+                    rgba(10, 12, 16, 0.08) 2px,
+                    transparent 2px,
+                    transparent 20px
+                );
+            animation: waveFloat 14s ease-in-out infinite alternate;
+        }
+
+        .wave-layer::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                125deg,
+                rgba(255, 255, 255, 0.85) 0%,
+                rgba(255, 255, 255, 0.25) 50%,
+                rgba(255, 255, 255, 0.9) 100%
+            );
+            animation: waveSweep 9s ease-in-out infinite alternate;
+        }
+
+        @keyframes waveFloat {
+            0% { transform: translate3d(0, 0, 0) scale(1); }
+            100% { transform: translate3d(-24px, -18px, 0) scale(1.05); }
+        }
+
+        @keyframes waveSweep {
+            0% { transform: translateX(-3%); }
+            100% { transform: translateX(3%); }
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px 50px;
+            animation: fadeDown 0.8s ease-out forwards;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: var(--surface);
+            border: 1px solid var(--card-border);
+            color: var(--ink);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 18px;
+            color: var(--ink);
+        }
+
+        header p {
+            color: var(--muted);
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .btn-whatsapp {
+            background: var(--whatsapp);
+            color: #052e16;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.25);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(37, 211, 102, 0.35);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 40px;
+            color: var(--ink);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 36px 28px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(10, 12, 16, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ink);
+            box-shadow: 0 20px 40px rgba(10, 12, 16, 0.14);
+        }
+
+        .card.featured {
+            border: 2px solid var(--ink);
+            background: #ffffff;
+        }
+
+        .popular-tag {
+            position: absolute;
+            top: -14px;
+            right: 24px;
+            background: var(--ink);
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 20px;
+        }
+
+        .plan-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--ink);
+        }
+
+        .price span {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: var(--muted);
+        }
+
+        .features {
+            list-style: none;
+            margin-bottom: 30px;
+            flex-grow: 1;
+        }
+
+        .features li {
+            margin-bottom: 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: var(--ink);
+            font-size: 0.98rem;
+        }
+
+        .check {
+            font-weight: 800;
+        }
+
+        .card .btn {
+            width: 100%;
+            background: var(--ink);
+            color: #ffffff;
+        }
+
+        .card .btn:hover {
+            background: var(--whatsapp);
+            color: #052e16;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 70px;
+            padding-top: 30px;
+            border-top: 1px solid var(--card-border);
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        footer strong {
+            color: var(--ink);
+            font-size: 1.1rem;
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 20px 15px 60px; }
+            header { padding: 40px 10px 35px; }
+            .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wave-layer"></div>
+
+    <div class="container">
+        <header>
+            <div class="badge">Diseño Web Profesional</div>
+            <h1>Hola, soy Miguel.<br>¿Estás buscando un impulso para tu negocio?</h1>
+            <p>Creo páginas web modernas, rápidas y elegantes para que tus clientes te encuentren y te contacten al instante.</p>
+
+            <div class="hero-buttons">
+                <a href="https://wa.me/523346607335?text=Hola%20Miguel%2C%20busco%20un%20impulso%20para%20mi%20negocio." target="_blank" rel="noopener" class="btn btn-whatsapp">
+                    💬 Enviar WhatsApp
+                </a>
+            </div>
+        </header>
+
+        <h2 class="section-title">Elige el plan ideal para ti</h2>
+
+        <div class="pricing-grid">
+            <div class="card">
+                <div class="plan-name">Plan Básico</div>
+                <div class="price">$1500 <span>MXN</span></div>
+                <ul class="features">
+                    <li><span class="check">✓</span> Página web con información de tu negocio</li>
+                    <li><span class="check">✓</span> Sección de información de contacto</li>
+                    <li><span class="check">✓</span> Diseño limpio y adaptable a celulares</li>
+                </ul>
+                <a href="https://wa.me/523346607335?text=Hola%20Miguel%2C%20me%20interesa%20el%20Plan%20B%C3%A1sico%20de%20%241500." target="_blank" rel="noopener" class="btn">
+                    Lo quiero por WhatsApp
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="plan-name">Plan Visual</div>
+                <div class="price">$2500 <span>MXN</span></div>
+                <ul class="features">
+                    <li><span class="check">✓</span> Información detallada de tu negocio</li>
+                    <li><span class="check">✓</span> Galería con imágenes de tus productos o servicios</li>
+                    <li><span class="check">✓</span> Información de contacto directa</li>
+                </ul>
+                <a href="https://wa.me/523346607335?text=Hola%20Miguel%2C%20me%20interesa%20el%20Plan%20Visual%20de%20%242500." target="_blank" rel="noopener" class="btn">
+                    Lo quiero por WhatsApp
+                </a>
+            </div>
+
+            <div class="card featured">
+                <div class="popular-tag">Más Completo</div>
+                <div class="plan-name">Plan Personalizado</div>
+                <div class="price">$4000 <span>MXN</span></div>
+                <ul class="features">
+                    <li><span class="check">✓</span> Personalización completa de cómo se ve</li>
+                    <li><span class="check">✓</span> Integración de imágenes y videos</li>
+                    <li><span class="check">✓</span> Información de contacto completa</li>
+                    <li><span class="check">✓</span> Animaciones y estilo a tu gusto</li>
+                </ul>
+                <a href="https://wa.me/523346607335?text=Hola%20Miguel%2C%20me%20interesa%20el%20Plan%20Personalizado%20de%20%244000." target="_blank" rel="noopener" class="btn">
+                    Lo quiero por WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <footer>
+            <p>¿Tienes alguna duda? Contáctame directo al <strong>33 4660 7335</strong></p>
+            <p style="margin-top: 8px; font-size: 0.85rem;">© 2026 Miguel — Creación de Páginas Web</p>
+        </footer>
+    </div>
+</body>
+</html>
